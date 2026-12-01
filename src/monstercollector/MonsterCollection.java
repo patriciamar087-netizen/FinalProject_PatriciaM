@@ -3,8 +3,9 @@ package monstercollector;
 import java.util.ArrayList;
 
 /*
-Patricia
+Author: Patricia
 
+Description:
 Manages the player's monster collection.
 */
 
@@ -25,7 +26,6 @@ public class MonsterCollection {
 
     // Display all monsters
     public void displayMonsters() {
-
         for (Monster monster : monsters) {
             System.out.println(monster);
         }
@@ -42,5 +42,15 @@ public class MonsterCollection {
         }
 
         return null;
+    }
+
+    // Sort monsters from highest level to lowest
+    public void sortByLevel() {
+        monsters.sort((m1, m2) -> m2.getLevel() - m1.getLevel());
+    }
+
+    // Return the monster list
+    public ArrayList<Monster> getMonsters() {
+        return monsters;
     }
 }

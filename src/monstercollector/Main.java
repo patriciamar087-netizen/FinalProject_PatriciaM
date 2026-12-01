@@ -1,8 +1,9 @@
 package monstercollector;
 
 /*
-Patricia
+Author: Patricia
 
+Description:
 Starts the Monster Collector Adventure game.
 */
 
@@ -16,10 +17,12 @@ public class Main {
         // Create monsters
         Monster dragon = new Monster("Dragon", 100, 25, 5, "Rare");
         Monster slime = new Monster("Slime", 30, 5, 1, "Common");
+        Monster phoenix = new Monster("Phoenix", 80, 20, 8, "Legendary");
 
         // Add monsters to player's collection
         player.addMonster(dragon);
         player.addMonster(slime);
+        player.addMonster(phoenix);
 
         // Display player information
         System.out.println("Player: " + player.getName());
@@ -32,23 +35,38 @@ public class Main {
             System.out.println(monster);
         }
 
-        // Create a monster collection manager
+        // Create monster collection manager
         MonsterCollection collection = new MonsterCollection();
 
-        // Add monsters to the collection
+        // Add monsters to collection
         collection.addMonster(dragon);
         collection.addMonster(slime);
+        collection.addMonster(phoenix);
 
+        // Search for a monster
         System.out.println("\nSearching for Dragon...");
 
-        // Search for a monster by name
         Monster result = collection.searchMonster("Dragon");
 
-        // Display result if found
         if (result != null) {
             System.out.println("Found: " + result);
         } else {
             System.out.println("Monster not found.");
         }
+
+        // Sort monsters by level
+        System.out.println("\nSorting Monsters by Level...");
+
+        collection.sortByLevel();
+
+        for (Monster monster : collection.getMonsters()) {
+            System.out.println(monster);
+        }
+
+        // Create battle system
+        BattleSystem battleSystem = new BattleSystem();
+
+        // Start a battle
+        battleSystem.battle(dragon, slime);
     }
 }

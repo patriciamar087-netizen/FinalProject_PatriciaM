@@ -11,6 +11,15 @@ public class Main {
 
     public static void main(String[] args) {
 
+        // Load monsters from CSV file
+        SaveManager saveManager = new SaveManager();
+
+        System.out.println("Loading monsters from CSV...\n");
+
+        for (Monster monster : saveManager.loadMonsters("monsters.csv")) {
+            System.out.println(monster);
+        }
+
         // Create player
         Player player = new Player("Patricia");
 
@@ -25,12 +34,12 @@ public class Main {
         player.addMonster(phoenix);
 
         // Display player information
-        System.out.println("Player: " + player.getName());
+        System.out.println("\nPlayer: " + player.getName());
         System.out.println("Level: " + player.getLevel());
 
         System.out.println("\nMonster Collection:");
 
-        // Display player monsters
+        // Display player's monsters
         for (Monster monster : player.getMonsters()) {
             System.out.println(monster);
         }
@@ -68,5 +77,51 @@ public class Main {
 
         // Start a battle
         battleSystem.battle(dragon, slime);
+
+        // Create game map
+        GameMap gameMap = new GameMap();
+
+        // Add monster encounters
+        gameMap.addEncounter(dragon);
+        gameMap.addEncounter(slime);
+        gameMap.addEncounter(phoenix);
+
+        System.out.println("\nExploring the world...");
+
+        // Process encounters in queue order
+        while (gameMap.hasEncounters()) {
+
+            Monster wildMonster = gameMap.nextEncounter();
+
+            System.out.println("Encountered: "
+                    + wildMonster.getName());
+        }
+
+        // Create monster database
+        MonsterDatabase database = new MonsterDatabase();
+
+        // Add monsters to database
+        database.addMonster(dragon);
+        database.addMonster(slime);
+        database.addMonster(phoenix);
+
+        System.out.println("\nSearching HashMap Database...");
+
+        Monster databaseMonster = database.findMonster("Phoenix");
+
+        if (databaseMonster != null) {
+            System.out.println("Found: " + databaseMonster);
+        }
+
+        // Create battle history
+        BattleHistory history = new BattleHistory();
+
+        // Add battle records
+        history.addBattle("Dragon defeated Slime");
+        history.addBattle("Phoenix defeated Goblin");
+        history.addBattle("Dragon defeated Wolf");
+
+        // Display battle history
+        history.displayHistory();
     }
 }

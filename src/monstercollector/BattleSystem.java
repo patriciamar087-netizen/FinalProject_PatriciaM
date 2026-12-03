@@ -1,9 +1,7 @@
 package monstercollector;
 
 /*
-Author: Patricia
-
-Description:
+Patricia
 Handles battles between monsters.
 */
 
